@@ -1,0 +1,86 @@
+[
+    {
+        "converted_date": "2025-11-30",
+        "error": null,
+        "raw_date": "2025-11-30",
+        "status": "success"
+    },
+    {
+        "converted_date": "2025-11-12",
+        "error": null,
+        "raw_date": "12.11.25",
+        "status": "success"
+    },
+    {
+        "converted_date": "2025-06-15",
+        "error": null,
+        "raw_date": "15.6.2025",
+        "status": "success"
+    },
+    {
+        "converted_date": "2024-11-30",
+        "error": null,
+        "raw_date": "30 ноября 2024",
+        "status": "success"
+    },
+    {
+        "converted_date": "2025-11-30",
+        "error": null,
+        "raw_date": "11/30/2025",
+        "status": "success"
+    },
+    {
+        "converted_date": "2025-05-30",
+        "error": null,
+        "raw_date": "5.30/2025",
+        "status": "success"
+    },
+    {
+        "converted_date": null,
+        "error": "Unknown date format",
+        "raw_date": "06d/30/2025",
+        "status": "error"
+    },
+    {
+        "converted_date": null,
+        "error": "Unknown date format",
+        "raw_date": "06/п30/2025",
+        "status": "error"
+    },
+    {
+        "converted_date": "2020-05-25",
+        "error": null,
+        "raw_date": "25 мая 2020",
+        "status": "success"
+    },
+    {
+        "converted_date": "1985-05-07",
+        "error": null,
+        "raw_date": "7 may 1985",
+        "status": "success"
+    },
+    {
+        "converted_date": "2019-10-25",
+        "error": null,
+        "raw_date": "25 oct 2019",
+        "status": "success"
+    },
+    {
+        "converted_date": null,
+        "error": "Invalid date: day 32 does not exist in мая",
+        "raw_date": "32 мая 2025",
+        "status": "error"
+    },
+    {
+        "converted_date": null,
+        "error": "Invalid numeric date components",
+        "raw_date": "33.06.2025",
+        "status": "error"
+    },
+    {
+        "converted_date": null,
+        "error": "Invalid date: day 31 does not exist in february",
+        "raw_date": "31 february 2020",
+        "status": "error"
+    }
+]
