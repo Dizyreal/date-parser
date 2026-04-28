@@ -21,6 +21,7 @@ int main(int argc, char **argv)
 
     string mode = "iso";
     string output = "output.json";
+    bool skip_print = false;
     string input;
 
     for (int i = 1; i < argc; i++)
@@ -41,6 +42,10 @@ int main(int argc, char **argv)
         {
             output = argv[i + 1];
             i++;
+        }
+        else if (arg == "--skip_print")
+        {
+            skip_print = true;
         }
     }
 
@@ -162,24 +167,51 @@ int main(int argc, char **argv)
 
             results.push_back(result);
         }
+    }
+    else
+    {
+        wstring error_wstr;
+        wstring converted_wstr = parser.convert(string_to_wstring(input), string_to_wstring(mode), error_wstr);
+        string converted = wstring_to_string(converted_wstr);
+        string error = wstring_to_string(error_wstr);
 
-        if (!results.empty())
+        json result;
+        result["raw_date"] = input;
+
+        if (error.empty() && !converted.empty())
         {
-            ofstream out_file(output);
-            if (out_file.is_open())
+            result["converted_date"] = converted;
+            result["status"] = "success";
+            result["error"] = nullptr;
+        }
+        else
+        {
+            result["converted_date"] = nullptr;
+            result["status"] = "error";
+            result["error"] = error;
+        }
+        results.push_back(result);
+    }
+
+    if (!results.empty())
+    {
+        ofstream out_file(output);
+        if (out_file.is_open())
+        {
+            out_file << json(results).dump(4);
+            out_file.close();
+
+            int success = 0, errors = 0;
+            for (int i = 0; i < results.size(); i++)
             {
-                out_file << json(results).dump(4);
-                out_file.close();
+                if (results[i]["status"] == "success")
+                    success++;
+                else
+                    errors++;
+            }
 
-                int success = 0, errors = 0;
-                for (int i = 0; i < results.size(); i++)
-                {
-                    if (results[i]["status"] == "success")
-                        success++;
-                    else
-                        errors++;
-                }
-
+            if (!skip_print)
+            {
                 for (json result : results)
                 {
                     wcout << wstring(25, L'=') << endl;
@@ -198,21 +230,20 @@ int main(int argc, char **argv)
                     wcout << wstring(25, L'=') << endl;
                     wcout << endl;
                 }
-                wcout << L"Successful: " << success << L", Errors: " << errors << endl;
             }
-            else
-            {
-                wcout << L"Error: Unable to write output file: " << string_to_wstring(output) << endl;
-                return 0;
-            }
+            wcout << L"Successful: " << success << L", Errors: " << errors << endl;
         }
         else
         {
-            wcout << L"No results to save" << endl;
+            wcout << L"Error: Unable to write output file: " << string_to_wstring(output) << endl;
             return 0;
         }
     }
+    else
+    {
+        wcout << L"No results to save" << endl;
+        return 0;
+    }
 
-    system("pause");
     return 0;
 }

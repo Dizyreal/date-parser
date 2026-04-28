@@ -165,10 +165,10 @@ bool DateParser::is_numeric_date(const wstring &str)
         }
     }
 
-    if (letter_count > 0)
-    {
-        return false;
-    }
+    // if (letter_count > 0)
+    // {
+    //     return false;
+    // }
 
     return digit_count >= 6;
 }
@@ -295,7 +295,7 @@ wstring DateParser::convert(const wstring &date_str, const wstring &target_forma
         wstring clean_date;
         for (wchar_t c : date_str)
         {
-            if (iswdigit(c) || c == L'.' || c == L'/' || c == L'-' || c == L' ')
+            if (all_letters.find(c) == wstring::npos)
             {
                 clean_date += c;
             }
@@ -381,6 +381,16 @@ wstring DateParser::convert(const wstring &date_str, const wstring &target_forma
                     day = first_part;
                     month = second_part;
                 }
+            }
+            else if (first_part > 31)
+            {
+                day = second_part;
+                month = first_part;
+            }
+            else if (second_part > 31)
+            {
+                day = first_part;
+                month = second_part;
             }
             else
             {
@@ -478,6 +488,194 @@ wstring DateParser::convert(const wstring &date_str, const wstring &target_forma
         if (day < 10)
             result += L"0";
         result += to_wstring(day);
+
+        return result;
+    }
+    else if (target_format == L"ru")
+    {
+        wstring result;
+
+        if (day < 10)
+            result += L"0";
+        result += to_wstring(day);
+        result += L".";
+
+        if (month < 10)
+            result += L"0";
+        result += to_wstring(month);
+        result += L".";
+
+        if (year < 1000)
+            result += L"0";
+        if (year < 100)
+            result += L"0";
+        if (year < 10)
+            result += L"0";
+        result += to_wstring(year);
+
+        return result;
+    }
+    else if (target_format == L"en")
+    {
+        wstring result;
+
+        if (month < 10)
+            result += L"0";
+        result += to_wstring(month);
+        result += L".";
+
+        if (day < 10)
+            result += L"0";
+        result += to_wstring(day);
+        result += L".";
+
+        if (year < 1000)
+            result += L"0";
+        if (year < 100)
+            result += L"0";
+        if (year < 10)
+            result += L"0";
+        result += to_wstring(year);
+
+        return result;
+    }
+    else if (target_format == L"en_long")
+    {
+        wstring result;
+
+        if (day < 10)
+            result += L"0";
+        result += to_wstring(day);
+        result += L" ";
+
+        bool found = false;
+        for (const auto &[english_month_name, english_month_number] : english_months)
+        {
+            if (english_month_number == month)
+            {
+                result += english_month_name;
+                found = true;
+                break;
+            }
+        }
+        if (!found)
+        {
+            result += L"unknown";
+        }
+        result += L" ";
+
+        if (year < 1000)
+            result += L"0";
+        if (year < 100)
+            result += L"0";
+        if (year < 10)
+            result += L"0";
+        result += to_wstring(year);
+
+        return result;
+    }
+    else if (target_format == L"en_short")
+    {
+        wstring result;
+
+        if (day < 10)
+            result += L"0";
+        result += to_wstring(day);
+        result += L" ";
+
+        bool found = false;
+        for (const auto &[english_month_name, english_month_number] : english_months_short)
+        {
+            if (english_month_number == month)
+            {
+                result += english_month_name;
+                found = true;
+                break;
+            }
+        }
+        if (!found)
+        {
+            result += L"unknown";
+        }
+        result += L" ";
+
+        if (year < 1000)
+            result += L"0";
+        if (year < 100)
+            result += L"0";
+        if (year < 10)
+            result += L"0";
+        result += to_wstring(year);
+
+        return result;
+    }
+    else if (target_format == L"ru_long")
+    {
+        wstring result;
+
+        if (day < 10)
+            result += L"0";
+        result += to_wstring(day);
+        result += L" ";
+
+        bool found = false;
+        for (const auto &[russian_month_name, russian_month_number] : russian_months)
+        {
+            if (russian_month_number == month)
+            {
+                result += russian_month_name;
+                found = true;
+                break;
+            }
+        }
+        if (!found)
+        {
+            result += L"unknown";
+        }
+        result += L" ";
+
+        if (year < 1000)
+            result += L"0";
+        if (year < 100)
+            result += L"0";
+        if (year < 10)
+            result += L"0";
+        result += to_wstring(year);
+
+        return result;
+    }
+    else if (target_format == L"ru_short")
+    {
+        wstring result;
+
+        if (day < 10)
+            result += L"0";
+        result += to_wstring(day);
+        result += L" ";
+
+        bool found = false;
+        for (const auto &[russian_month_name, russian_month_number] : russian_months_short)
+        {
+            if (russian_month_number == month)
+            {
+                result += russian_month_name;
+                found = true;
+                break;
+            }
+        }
+        if (!found)
+        {
+            result += L"unknown";
+        }
+        result += L" ";
+
+        if (year < 1000)
+            result += L"0";
+        if (year < 100)
+            result += L"0";
+        if (year < 10)
+            result += L"0";
+        result += to_wstring(year);
 
         return result;
     }
