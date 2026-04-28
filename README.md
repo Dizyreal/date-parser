@@ -31,11 +31,11 @@ g++ -std=c++17 main.cpp date_parser.cpp util.cpp -o date_converter.exe
 ### Использование
 
 ```bash
-    date_converter.exe --input C:\Users\dizy\Documents\DateParser\data\low_data_array.json --to iso --output res.json
+date_converter.exe --input C:\Users\dizy\Documents\DateParser\data\low_data_array.json --to iso --output res.json
 ```
 
 ```bash
-    date_converter.exe --input 15.12.25 --to en
+date_converter.exe --input 15.12.25 --to en
 ```
 
 - Аргумент --output если не представлен, то равен output.json
